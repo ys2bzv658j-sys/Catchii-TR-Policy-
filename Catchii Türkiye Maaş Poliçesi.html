@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catchii TR — Maaş & Kazanç Politikaları</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#F8F6FF;color:#1C1432;line-height:1.6;font-size:15px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:#0F0A1E;border-bottom:3px solid #F5A623;display:flex;overflow-x:auto;padding:0 6px;scrollbar-width:none;gap:2px}
+nav::-webkit-scrollbar{display:none}
+.nav-brand{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 4px;border-right:1px solid #333;margin-right:4px;flex-shrink:0}
+.nav-brand img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.nav-brand span{color:#fff;font-weight:800;font-size:13px}
+.nav-brand span em{color:#F5A623;font-style:normal}
+.nav-btn{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;cursor:pointer;color:#B0A0D8;font-weight:600;font-size:11.5px;padding:7px 11px;white-space:nowrap;flex-shrink:0;transition:all .2s;font-family:inherit;margin:5px 2px;letter-spacing:0.01em}
+.nav-btn:hover{color:#fff;background:rgba(108,63,197,0.4);border-color:#6C3FC5}
+.nav-btn.active{color:#0F0A1E;font-weight:800;background:linear-gradient(135deg,#F5A623,#FFD700);border-color:#F5A623;box-shadow:0 2px 10px rgba(245,166,35,0.4)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#CC8800 0%,#F5A623 50%,#FFD700 100%);color:#0F0A1E;padding:40px 20px 30px;text-align:center}
+.hero-badge{display:inline-block;background:rgba(0,0,0,0.15);border:1px solid rgba(0,0,0,0.2);border-radius:100px;padding:4px 16px;font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:16px}
+.hero h1{font-size:clamp(24px,5vw,36px);font-weight:900;line-height:1.15;margin-bottom:8px;color:#0F0A1E}
+.hero-sub{font-size:14px;color:rgba(0,0,0,0.65);max-width:500px;margin:0 auto 20px}
+.hero-meta{display:flex;justify-content:center;gap:1px}
+.hero-meta-item{background:rgba(0,0,0,0.18);padding:10px 20px;text-align:center;min-width:130px}
+.hero-meta-item:first-child{border-radius:10px 0 0 10px}
+.hero-meta-item:last-child{border-radius:0 10px 10px 0}
+.hero-meta-val{font-size:15px;font-weight:800;color:#0F0A1E;display:block}
+.hero-meta-lbl{font-size:11px;color:rgba(0,0,0,0.55);margin-top:2px;display:block}
+
+/* CONTENT */
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px}
+.section{}
+
+/* SECTION HEADER */
+.sec-hdr{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid #EDE8FA}
+.sec-num{background:#6C3FC5;color:#fff;font-weight:700;font-size:14px;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.sec-title{font-size:22px;font-weight:800;color:#0F0A1E}
+.sec-sub{font-size:13px;color:#6B7280;margin-top:2px}
+
+/* SUBSECTION */
+.sub-title{font-weight:700;font-size:14px;color:#6C3FC5;margin:18px 0 6px;display:flex;align-items:center;gap:8px}
+.badge-green{background:#22C55E;color:#fff;border-radius:100px;padding:2px 10px;font-size:11px;font-weight:700}
+.badge-gold{background:#FFF3CD;color:#856404;border-radius:100px;padding:2px 10px;font-size:11px;font-weight:700}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid #E2D9F3;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{padding:8px 10px;font-weight:700;font-size:11px;white-space:nowrap;color:#fff}
+thead th:first-child{text-align:left}
+thead th:not(:first-child){text-align:center}
+.th-purple thead th{background:#6C3FC5}
+.th-dark thead th{background:#0F0A1E}
+.th-gold thead th{background:#F5A623;color:#0F0A1E}
+tbody tr:nth-child(even){background:#EDE8FA}
+tbody tr:nth-child(odd){background:#fff}
+tbody tr:last-child.highlight{background:#22C55E}
+tbody tr:last-child.highlight td{color:#fff;font-weight:700}
+tbody td{padding:6px 10px;border-bottom:1px solid #E2D9F3;color:#1C1432}
+tbody td:first-child{font-weight:600;text-align:left}
+tbody td:not(:first-child){text-align:center}
+.last-green tbody tr:last-child{background:#22C55E}
+.last-green tbody tr:last-child td{color:#fff;font-weight:700;border:none}
+.col-bold-last tbody td:last-child{font-weight:700;color:#3D1F8C;font-size:13px}
+
+/* INFO TABLE */
+.info-tbl{border-radius:10px;border:1px solid #E2D9F3;overflow:hidden;margin-bottom:12px}
+.info-row{display:flex;gap:12px;padding:8px 14px;font-size:13px}
+.info-row:nth-child(odd){background:#EDE8FA}
+.info-row:nth-child(even){background:#fff}
+.info-key{font-weight:700;color:#3D1F8C;min-width:180px;flex-shrink:0}
+
+/* STAT STRIP */
+.stat-strip{display:flex;gap:1px;background:#E2D9F3;border-radius:10px;overflow:hidden;margin:10px 0}
+.stat-item{flex:1;background:#fff;padding:12px 10px;text-align:center}
+.stat-item.last{background:#EDE8FA}
+.stat-lbl{font-size:10px;font-weight:700;color:#6C3FC5;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.stat-val{font-size:20px;font-weight:800;color:#0F0A1E}
+.stat-sub{font-size:11px;color:#6B7280;margin-top:2px}
+
+/* CALLOUT */
+.callout{border-radius:12px;padding:14px 18px;margin:12px 0}
+.callout-purple{background:#6C3FC5}
+.callout-dark{background:#3D1F8C}
+.callout-green{background:#22C55E}
+.callout h4{font-weight:700;font-size:14px;color:#fff;margin-bottom:8px}
+.callout-item{font-size:13px;color:rgba(255,255,255,.88);margin-bottom:4px;padding-left:12px;border-left:2px solid rgba(255,255,255,.3)}
+
+/* WARN BOX */
+.warn-box{background:#FEF2F2;border:1.5px solid #EF4444;border-radius:12px;padding:14px 18px;margin:12px 0}
+.warn-box h4{font-weight:700;font-size:14px;color:#EF4444;margin-bottom:8px}
+.warn-item{font-size:13px;color:#EF4444;margin-bottom:4px;padding-left:14px}
+
+/* CHECK LIST */
+.check-list{margin:8px 0}
+.check-item{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #E2D9F3;font-size:13px}
+.check-arrow{color:#6C3FC5;font-weight:700;flex-shrink:0}
+
+/* YELLOW BOX */
+.yellow-box{background:#FFF9E6;border:1px solid #F5A623;border-radius:10px;padding:10px 14px;font-size:12px;color:#7C5200;margin-bottom:16px}
+
+/* NOTE */
+.note{font-size:12px;color:#6B7280;margin:4px 0 12px}
+
+/* TIER CARDS */
+.tier-card{border-radius:12px;overflow:hidden;margin-bottom:10px;border:1px solid #E2D9F3}
+.tier-card.legendary{border:2px solid #F5A623}
+.tier-hdr{padding:10px 14px;display:flex;align-items:center;gap:10px;color:#fff}
+.tier-badge{background:rgba(255,255,255,.2);border-radius:8px;padding:2px 10px;font-weight:700;font-size:12px}
+.tier-name{font-weight:700;font-size:14px}
+.tier-range{margin-left:auto;font-size:12px;opacity:.85}
+.tier-body{padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px}
+.tier-body.legendary-bg{background:#FFFBF0}
+.tier-stage{grid-column:1/-1;color:#6B7280;font-size:12px;padding-top:4px;border-top:1px solid #E2D9F3}
+.tier-challenge{grid-column:1/-1;background:#F5A623;color:#fff;border-radius:8px;padding:8px 10px;font-weight:700;font-size:13px}
+
+/* TRANSFER */
+.transfer-box{background:#EDE8FA;border-radius:12px;padding:14px 16px;font-size:13px;margin-bottom:16px}
+
+/* SCENARIO CARDS */
+.scenario-card{background:#fff;border-radius:14px;overflow:hidden;margin-bottom:16px;box-shadow:0 2px 12px rgba(108,63,197,.07)}
+.scenario-hdr{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;color:#fff}
+.scenario-title{font-weight:800;font-size:16px}
+.scenario-sub{font-size:12px;opacity:.7;margin-top:2px}
+.scenario-total-val{font-weight:900;font-size:22px}
+.scenario-total-lbl{font-size:11px;opacity:.6}
+.scenario-body{padding:14px 18px}
+.scenario-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #E2D9F3;font-size:13px}
+.scenario-row-right{display:flex;gap:16px;align-items:center}
+.scenario-row-kr{color:#6B7280;font-size:12px}
+.scenario-row-usd{font-weight:700;color:#3D1F8C;min-width:60px;text-align:right}
+.scenario-sum{background:#22C55E;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#fff;font-weight:700}
+.scenario-sum-val{font-weight:900;font-size:22px}
+
+/* ACTIVE VS PASSIVE */
+.avp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.avp-card{border-radius:10px;padding:12px 14px}
+
+/* SUM CARDS */
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px}
+.sum-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(108,63,197,.07)}
+.sum-card-hdr{padding:12px 16px;display:flex;align-items:center;gap:10px;color:#fff}
+.sum-card-body{padding:12px 16px}
+.sum-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E2D9F3;font-size:13px}
+.sum-total{background:#22C55E;color:#fff;border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:700}
+.sum-total-big{font-size:20px}
+
+@media(max-width:600px){
+  .hero-meta{flex-wrap:wrap}
+  .hero-meta-item{min-width:100px;padding:8px 12px}
+  .stat-strip{flex-direction:column}
+  .avp-grid{grid-template-columns:1fr}
+  .tier-body{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <img src="data:image/jpeg;base64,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" alt="Catchii Logo">
+    <span>CATCHII <em>TR</em></span>
+  </div>
+  <button class="nav-btn active" onclick="show('yayinci')" type="button" data-sec="yayinci">🎙 Yayıncı</button>
+  <button class="nav-btn" onclick="show('oda')" type="button" data-sec="oda">🏠 Oda Sahibi</button>
+  <button class="nav-btn" onclick="show('yeniyayinci')" type="button" data-sec="yeniyayinci">✨ Yeni Yayıncı</button>
+  <button class="nav-btn" onclick="show('ajans')" type="button" data-sec="ajans">🏢 Ajans</button>
+  <button class="nav-btn" onclick="show('yeniajans')" type="button" data-sec="yeniajans">🆕 Yeni Ajans</button>
+  <button class="nav-btn" onclick="show('onelink')" type="button" data-sec="onelink">🔗 OneLink</button>
+  <button class="nav-btn" onclick="show('svip')" type="button" data-sec="svip">💎 SVIP</button>
+  <button class="nav-btn" onclick="show('transfer')" type="button" data-sec="transfer">🔄 Transfer</button>
+  <button class="nav-btn" onclick="show('bd')" type="button" data-sec="bd">📊 BD / Alt Ajans</button>
+  <button class="nav-btn" onclick="show('aktifsiralama')" type="button" data-sec="aktifsiralama">🏆 Aktif Ajans Sıralaması</button>
+  <button class="nav-btn" onclick="show('yenisiralama')" type="button" data-sec="yenisiralama">🥇 Yeni Ajans Sıralaması</button>
+  <button class="nav-btn" onclick="show('kurallar')" type="button" data-sec="kurallar">⚠ Kurallar</button>
+  <button class="nav-btn" onclick="show('ozet')" type="button" data-sec="ozet">★ Özet</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Haziran 2026 Versiyonu · DAHİLİ KULLANIM</div>
+  <h1>Maaş &amp; <strong>Kazanç</strong> Politikaları</h1>
+  <p class="hero-sub">Yayıncı · Ajans · OneLink · SVIP programlarına ait tüm gelir kuralları</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="hero-meta-val">2.500 Kristal</span><span class="hero-meta-lbl">= 1 USD</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-val">Pzt – Paz</span><span class="hero-meta-lbl">Haftalık dönem (UTC+3)</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-val">Salı</span><span class="hero-meta-lbl">Ödeme günü</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══ YAYINCI ══ -->
+<div id="sec-yayinci" class="section active">
+  <div class="sec-hdr"><div class="sec-num">1</div><div><div class="sec-title">Yayıncı Maaş Politikası</div><div class="sec-sub">Sözleşmeli tüm yayıncılar için geçerli haftalık gelir kuralları</div></div></div>
+
+  <div class="info-tbl">
+    <div class="info-row"><span class="info-key">Hesap Periyodu</span><span>Pazartesi 00:00 – Pazar 23:59 (UTC+3)</span></div>
+    <div class="info-row"><span class="info-key">Ödeme Günü</span><span>Her Salı — yayıncı hesabına otomatik yatırılır</span></div>
+    <div class="info-row"><span class="info-key">Döviz Kuru</span><span>2.500 Kristal = 1 USD</span></div>
+    <div class="info-row"><span class="info-key">Yayın Süresi Şartı</span><span>Yok — yalnızca hedef kristale ulaşmak yeterlidir</span></div>
+    <div class="info-row"><span class="info-key">Geçerli Gelirler</span><span>Hediye gelirleri ve onaylı gelir kanalları</span></div>
+  </div>
+
+  <div class="sub-title">Haftalık Ses Odası Maaş Tablosu <span class="badge-green">Haziran 2026 Güncel</span></div>
+  <p class="note"><strong>Hedef $</strong> = kristal gelirin USD karşılığı · <strong>Bonus $</strong> = haftalık bonus · <strong>Toplam Maaş</strong> = ikisinin toplamı</p>
+  <div class="tbl-wrap th-purple last-green col-bold-last">
+    <table>
+      <thead><tr><th>Seviye</th><th>Hedef Kristal</th><th>Hedef $</th><th>Bonus Kristal</th><th>Bonus $</th><th>Toplam Maaş $</th></tr></thead>
+      <tbody>
+        <tr><td>Lv1</td><td>1.750</td><td>0,70 $</td><td>450</td><td>0,18 $</td><td>0,88 $</td></tr>
+        <tr><td>Lv2</td><td>3.750</td><td>1,50 $</td><td>1.125</td><td>0,45 $</td><td>1,95 $</td></tr>
+        <tr><td>Lv3</td><td>6.250</td><td>2,50 $</td><td>1.875</td><td>0,75 $</td><td>3,25 $</td></tr>
+        <tr><td>Lv4</td><td>10.000</td><td>4,00 $</td><td>3.000</td><td>1,20 $</td><td>5,20 $</td></tr>
+        <tr><td>Lv5</td><td>17.500</td><td>7,00 $</td><td>5.425</td><td>2,17 $</td><td>9,17 $</td></tr>
+        <tr><td>Lv6</td><td>25.000</td><td>10,00 $</td><td>8.000</td><td>3,20 $</td><td>13,20 $</td></tr>
+        <tr><td>Lv7</td><td>40.000</td><td>16,00 $</td><td>14.500</td><td>5,80 $</td><td>21,80 $</td></tr>
+        <tr><td>Lv8</td><td>52.500</td><td>21,00 $</td><td>18.500</td><td>7,40 $</td><td>28,40 $</td></tr>
+        <tr><td>Lv9</td><td>75.000</td><td>30,00 $</td><td>30.000</td><td>12,00 $</td><td>42,00 $</td></tr>
+        <tr><td>Lv10</td><td>90.000</td><td>36,00 $</td><td>37.000</td><td>14,80 $</td><td>50,80 $</td></tr>
+        <tr><td>Lv11</td><td>112.500</td><td>45,00 $</td><td>47.250</td><td>18,90 $</td><td>63,90 $</td></tr>
+        <tr><td>Lv12</td><td>135.000</td><td>54,00 $</td><td>58.050</td><td>23,22 $</td><td>77,22 $</td></tr>
+        <tr><td>Lv13</td><td>155.000</td><td>62,00 $</td><td>68.200</td><td>27,28 $</td><td>89,28 $</td></tr>
+        <tr><td>Lv14</td><td>180.000</td><td>72,00 $</td><td>81.000</td><td>32,40 $</td><td>104,40 $</td></tr>
+        <tr><td>Lv15</td><td>305.000</td><td>122,00 $</td><td>135.100</td><td>54,04 $</td><td>176,04 $</td></tr>
+        <tr style="background:#FFF0F0"><td style="color:#E53935;font-weight:800">🆕 Lv16</td><td style="color:#E53935;font-weight:700">500.000</td><td style="color:#E53935;font-weight:700">200,00 $</td><td style="color:#E53935;font-weight:700">215.000</td><td style="color:#E53935;font-weight:700">86,00 $</td><td style="color:#E53935;font-weight:800">286,00 $</td></tr>
+        <tr><td>Lv17</td><td>875.000</td><td>350,00 $</td><td>375.000</td><td>150,00 $</td><td>500,00 $</td></tr>
+        <tr><td>Lv18</td><td>1.125.000</td><td>450,00 $</td><td>492.500</td><td>197,00 $</td><td>647,00 $</td></tr>
+        <tr><td>Lv19</td><td>1.300.000</td><td>520,00 $</td><td>582.500</td><td>233,00 $</td><td>753,00 $</td></tr>
+        <tr><td>Lv20</td><td>1.500.000</td><td>600,00 $</td><td>675.000</td><td>270,00 $</td><td>870,00 $</td></tr>
+        <tr><td>Lv21</td><td>1.687.500</td><td>675,00 $</td><td>776.250</td><td>310,50 $</td><td>985,50 $</td></tr>
+        <tr><td>Lv22</td><td>1.975.000</td><td>790,00 $</td><td>947.000</td><td>378,80 $</td><td>1.168,80 $</td></tr>
+        <tr><td>Lv23</td><td>2.250.000</td><td>900,00 $</td><td>1.090.000</td><td>436,00 $</td><td>1.336,00 $</td></tr>
+        <tr><td>Lv24</td><td>2.600.000</td><td>1.040,00 $</td><td>1.250.000</td><td>500,00 $</td><td>1.540,00 $</td></tr>
+        <tr><td>Lv25</td><td>3.000.000</td><td>1.200,00 $</td><td>1.440.000</td><td>576,00 $</td><td>1.776,00 $</td></tr>
+        <tr><td>Lv26</td><td>3.500.000</td><td>1.400,00 $</td><td>1.700.000</td><td>680,00 $</td><td>2.080,00 $</td></tr>
+        <tr><td>Lv27</td><td>4.000.000</td><td>1.600,00 $</td><td>1.880.000</td><td>752,00 $</td><td>2.352,00 $</td></tr>
+        <tr style="background:#FFF0F0"><td style="color:#E53935;font-weight:800">🆕 Lv28</td><td style="color:#E53935;font-weight:700">5.000.000</td><td style="color:#E53935;font-weight:700">2.000,00 $</td><td style="color:#E53935;font-weight:700">2.400.000</td><td style="color:#E53935;font-weight:700">960,00 $</td><td style="color:#E53935;font-weight:800">2.960,00 $</td></tr>
+        <tr style="background:#FFF0F0"><td style="color:#E53935;font-weight:800">🆕 Lv29</td><td style="color:#E53935;font-weight:700">6.000.000</td><td style="color:#E53935;font-weight:700">2.400,00 $</td><td style="color:#E53935;font-weight:700">3.200.000</td><td style="color:#E53935;font-weight:700">1.280,00 $</td><td style="color:#E53935;font-weight:800">3.680,00 $</td></tr>
+        <tr style="background:#FFF0F0"><td style="color:#E53935;font-weight:800">🆕 Lv30 (MAX)</td><td style="color:#E53935;font-weight:700">8.000.000</td><td style="color:#E53935;font-weight:700">3.200,00 $</td><td style="color:#E53935;font-weight:700">4.080.000</td><td style="color:#E53935;font-weight:700">1.632,00 $</td><td style="color:#E53935;font-weight:800">4.832,00 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">* 🆕 Yeni seviyeler eklendi: Lv16, Lv28, Lv29, Lv30 · Maksimum haftalık bonus: <strong>4.080.000 Kristal (≈ 1.632 $)</strong>. Yayın süresi şartı yoktur.</p>
+
+  <div class="sub-title">Flash Chat Kazanç Politikası</div>
+  <div class="tbl-wrap th-purple">
+    <table>
+      <thead><tr><th>Kullanıcı Tipi</th><th>İlk Cevap</th><th>Geri Dönerse</th><th>Toplam</th></tr></thead>
+      <tbody>
+        <tr><td>Ücretsiz Kart Kullanan</td><td>5 Kristal</td><td>+5 Kristal</td><td>10 Kristal</td></tr>
+        <tr><td>Yükleme Yapmış</td><td>10 Kristal</td><td>+10 Kristal</td><td>20 Kristal</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="background:#EDE8FA;border-radius:12px;padding:14px 16px;margin:10px 0">
+    <div style="font-weight:700;font-size:13px;color:#3D1F8C;margin-bottom:10px">💬 Günlük Kazanç Örneği — Günde ~25 kişiyle sohbet (10 $ hedef)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:10px">
+      <div style="background:#fff;border-radius:8px;padding:10px 12px;border:1px solid #E2D9F3"><div style="font-weight:700;margin-bottom:4px">👤 Ahmet (ücretsiz kart)</div><div style="color:#6B7280;margin-bottom:6px">10 mesaj çifti × 10 Kristal</div><div style="font-weight:800;font-size:14px;color:#6C3FC5">100 Kristal</div></div>
+      <div style="background:#fff;border-radius:8px;padding:10px 12px;border:1px solid #E2D9F3"><div style="font-weight:700;margin-bottom:4px">👤 Mehmet (yükleme yapmış)</div><div style="color:#6B7280;margin-bottom:6px">10 mesaj çifti × 20 Kristal</div><div style="font-weight:800;font-size:14px;color:#6C3FC5">200 Kristal</div></div>
+      <div style="background:#fff;border-radius:8px;padding:10px 12px;border:1px solid #E2D9F3"><div style="font-weight:700;margin-bottom:4px">👤 Ayşe (yükleme yapmış)</div><div style="color:#6B7280;margin-bottom:6px">10 mesaj çifti × 20 Kristal</div><div style="font-weight:800;font-size:14px;color:#6C3FC5">200 Kristal</div></div>
+      <div style="background:#fff;border-radius:8px;padding:10px 12px;border:1px solid #E2D9F3"><div style="font-weight:700;margin-bottom:4px">👤 Fatma (ücretsiz kart)</div><div style="color:#6B7280;margin-bottom:6px">10 mesaj çifti × 10 Kristal</div><div style="font-weight:800;font-size:14px;color:#6C3FC5">100 Kristal</div></div>
+    </div>
+    <div style="background:#fff;border-radius:10px;border:1px solid #E2D9F3;overflow:hidden">
+      <div style="background:#3D1F8C;color:#fff;font-weight:700;font-size:12px;padding:6px 12px">📊 Haftalık Hesap (Lv6 hedefi)</div>
+      <div style="display:flex;justify-content:space-between;padding:8px 12px;background:#EDE8FA;font-size:13px"><span>Haftalık Sohbet Kristali</span><span>25.000 Kristal</span><strong>= 10,00 $</strong></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 12px;background:#fff;font-size:13px"><span>Lv6 Haftalık Bonus</span><span>17.500 Kristal</span><strong>= 7,00 $</strong></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 12px;background:#22C55E;font-size:13px;font-weight:700;color:#fff"><span>Toplam Haftalık Kazanç</span><span>42.500 Kristal</span><strong>= 17,00 $</strong></div>
+    </div>
+  </div>
+
+  <div class="sub-title">Flash Chat Haftalık Bonus Tablosu</div>
+  <p class="note">Haftalık toplam Flash Chat kristal geliriniz hedefe ulaştığında ek bonus ödenir. Her <strong>Cuma</strong>.</p>
+  <div class="tbl-wrap th-purple last-green col-bold-last">
+    <table>
+      <thead><tr><th>Seviye</th><th>Hedef Kristal</th><th>Hedef $</th><th>Bonus Kristal</th><th>Bonus $</th><th>Toplam Haftalık $</th></tr></thead>
+      <tbody>
+        <tr><td>Lv1</td><td>500</td><td>0,20 $</td><td>350</td><td>0,14 $</td><td>0,34 $</td></tr>
+        <tr><td>Lv2</td><td>1.250</td><td>0,50 $</td><td>880</td><td>0,35 $</td><td>0,85 $</td></tr>
+        <tr><td>Lv3</td><td>2.500</td><td>1,00 $</td><td>1.750</td><td>0,70 $</td><td>1,70 $</td></tr>
+        <tr><td>Lv4</td><td>7.500</td><td>3,00 $</td><td>5.250</td><td>2,10 $</td><td>5,10 $</td></tr>
+        <tr><td>Lv5</td><td>12.500</td><td>5,00 $</td><td>8.750</td><td>3,50 $</td><td>8,50 $</td></tr>
+        <tr><td>Lv6</td><td>25.000</td><td>10,00 $</td><td>17.500</td><td>7,00 $</td><td>17,00 $</td></tr>
+        <tr><td>Lv7 (MAX)</td><td>75.000</td><td>30,00 $</td><td>52.500</td><td>21,00 $</td><td>51,00 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title">Flash Call Kazanç Politikası</div>
+  <p class="note">Sesli görüşmeler dakika bazlı ödenir. İlk 30 saniyeden sonra kazanç başlar.</p>
+  <div class="stat-strip">
+    <div class="stat-item"><div class="stat-lbl">30 Dakika Görüşme</div><div class="stat-val">7.500</div><div class="stat-sub">Kristal ≈ 3 $</div></div>
+    <div class="stat-item last"><div class="stat-lbl">30 dk/gün × 7 gün</div><div class="stat-val">52.500</div><div class="stat-sub">Kristal ≈ 21 $</div></div>
+  </div>
+</div>
+
+<!-- ══ ODA SAHİBİ ══ -->
+<div id="sec-oda" class="section">
+  <div class="sec-hdr"><div class="sec-num">2</div><div><div class="sec-title">Oda Sahibi Maaş Politikası</div><div class="sec-sub">Geçerli ses odalarına sahip yayıncılar için ek bonus — yayıncı gelirinden bağımsız</div></div></div>
+
+  <div class="callout callout-purple">
+    <h4>Nasıl çalışır?</h4>
+    <div class="callout-item">Yayıncı kendi bireysel bonusunu alır, oda sahibi olarak ayrıca oda destek bonusu da kazanır.</div>
+    <div class="callout-item">Bu bonus yayıncı gelirinden düşülmez — iki gelir bağımsız hesaplanır.</div>
+    <div class="callout-item">Hesaplama yalnızca yayıncının kendi odasında toplanan toplam coins üzerinden yapılır.</div>
+  </div>
+
+  <div class="sub-title">🎙 Yayıncı Oda Sahibi Bonus Tablosu <span style="font-size:11px;font-weight:400;color:#6B7280">Haziran 2026 Güncel</span></div>
+  <p class="note">Oda sahibi yayıncının kazancı <strong>sadece bonus kristaldir</strong></p>
+  <div class="tbl-wrap th-dark">
+    <table>
+      <thead><tr><th>Seviye</th><th>Haftalık Coin Hedefi</th><th>Bonus Kristal</th><th>Bonus $</th></tr></thead>
+      <tbody>
+        <tr><td>Lv1</td><td>10.000</td><td>2.500</td><td>1,00 $</td></tr>
+        <tr><td>Lv2</td><td>32.000</td><td>8.000</td><td>3,20 $</td></tr>
+        <tr><td>Lv3</td><td>105.000</td><td>25.935</td><td>10,37 $</td></tr>
+        <tr><td>Lv4</td><td>187.500</td><td>45.563</td><td>18,23 $</td></tr>
+        <tr><td>Lv5</td><td>280.000</td><td>66.640</td><td>26,66 $</td></tr>
+        <tr><td>Lv6</td><td>420.000</td><td>95.613</td><td>38,25 $</td></tr>
+        <tr><td>Lv7</td><td>580.000</td><td>145.000</td><td>58,00 $</td></tr>
+        <tr><td>Lv8</td><td>720.000</td><td>162.504</td><td>65,00 $</td></tr>
+        <tr><td>Lv9</td><td>1.050.000</td><td>252.000</td><td>100,80 $</td></tr>
+        <tr style="background:#FFF0F0"><td style="color:#E53935;font-weight:800">🆕 Lv10</td><td style="color:#E53935;font-weight:700">1.500.000</td><td style="color:#E53935;font-weight:700">345.000</td><td style="color:#E53935;font-weight:800">138,00 $</td></tr>
+        <tr style="background:#FFF0F0"><td style="color:#E53935;font-weight:800">🆕 Lv11</td><td style="color:#E53935;font-weight:700">3.000.000</td><td style="color:#E53935;font-weight:700">720.000</td><td style="color:#E53935;font-weight:800">288,00 $</td></tr>
+        <tr style="background:#FFF0F0"><td style="color:#E53935;font-weight:800">🆕 Lv12 (MAX)</td><td style="color:#E53935;font-weight:700">5.000.000</td><td style="color:#E53935;font-weight:700">1.250.000</td><td style="color:#E53935;font-weight:800">500,00 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">⚡ Lv7: 133.110→<strong>145.000</strong> · 🆕 Lv10/11/12 yeni eklendi (1.5M/3M/5M coin) · Maksimum: 1.250.000 Kristal ≈ 500 $</p>
+
+  <div class="sub-title">🏢 Ajans Oda Destek Bonus Tablosu <span class="badge-gold">Her Cuma Ödenir</span></div>
+  <p class="note">Ajansa bağlı yayıncı kendi odasında yayın yaparken haftalık coin hedefine ulaşılırsa <strong>ajans ayrıca</strong> bu kristal ödülü kazanır.</p>
+  <div class="tbl-wrap th-purple">
+    <table>
+      <thead><tr><th>Seviye</th><th>Haftalık Coin Hedefi</th><th>Ajans Bonus Kristal</th><th>Ajans Bonus $</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>10.000</td><td>1.125</td><td>0,45 $</td></tr>
+        <tr><td>2</td><td>32.000</td><td>4.000</td><td>1,60 $</td></tr>
+        <tr><td>3</td><td>105.000</td><td>13.650</td><td>5,46 $</td></tr>
+        <tr><td>4</td><td>187.500</td><td>25.313</td><td>10,13 $</td></tr>
+        <tr><td>5</td><td>280.000</td><td>39.200</td><td>15,68 $</td></tr>
+        <tr><td>6</td><td>420.000</td><td>60.900</td><td>24,36 $</td></tr>
+        <tr><td>7</td><td>580.000</td><td>87.000</td><td>34,80 $</td></tr>
+        <tr><td>8</td><td>720.000</td><td>109.800</td><td>43,92 $</td></tr>
+        <tr><td>9</td><td>800.000</td><td>124.000</td><td>49,60 $</td></tr>
+        <tr><td>10 (MAX)</td><td>1.050.000</td><td>168.000</td><td>67,20 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="transfer-box"><strong>Örnek:</strong> Ajansınıza bağlı bir yayıncı kendi odasında bir haftada <strong>10.000 coin</strong> toplarsa → Yayıncı normal oda bonusunu alır (2.500 kristal) + <strong>Ajans ayrıca 1.125 kristal destek ödülü kazanır.</strong></div>
+  <div class="stat-strip">
+    <div class="stat-item"><div class="stat-lbl">Ajans Lv1 Destek</div><div class="stat-val">1.125</div><div class="stat-sub">Kristal ≈ 0,45 $</div></div>
+    <div class="stat-item"><div class="stat-lbl">Ajans Lv7 Destek</div><div class="stat-val">87.000</div><div class="stat-sub">Kristal ≈ 34,80 $</div></div>
+    <div class="stat-item last"><div class="stat-lbl">Ajans Lv10 (MAX)</div><div class="stat-val">168.000</div><div class="stat-sub">Kristal ≈ 67,20 $</div></div>
+  </div>
+</div>
+
+<!-- ══ YENİ YAYINCI ══ -->
+<div id="sec-yeniyayinci" class="section">
+  <div class="sec-hdr"><div class="sec-num">3</div><div><div class="sec-title">Yeni Yayıncı Maaş Politikası</div><div class="sec-sub">İlk 21 gündeki yayıncılara özel hızlandırılmış teşvik sistemi</div></div></div>
+
+  <div class="sub-title">Kimler Yeni Yayıncı Sayılır?</div>
+  <div class="check-list">
+    <div class="check-item"><span class="check-arrow">→</span><span>Sözleşme süresi <strong>21 günden az</strong> olan yayıncılar</span></div>
+    <div class="check-item"><span class="check-arrow">→</span><span>Onaylı bir ajansa bağlı olarak kayıtlı olanlar</span></div>
+  </div>
+
+  <div class="sub-title">🎙 Haftalık Yeni Yayıncı Ses Odası Maaş Tablosu <span class="badge-gold">Tüm Yayıncılar İçin Hediye Ödülü</span></div>
+  <p class="note">Pazartesi 00:00 – Pazar 23:59 (UTC+3). Zorunlu yayın süresi yoktur. Ödüller her <strong>Salı</strong> hesaba eklenir.</p>
+  <div class="tbl-wrap th-purple last-green col-bold-last">
+    <table>
+      <thead><tr><th>Seviye</th><th>Hedef Kristal</th><th>Hedef $</th><th>Bonus Kristal</th><th>Bonus $</th><th>Toplam Maaş $</th></tr></thead>
+      <tbody>
+        <tr><td>Lv1</td><td>1.750</td><td>0,70 $</td><td>900</td><td>0,36 $</td><td>1,06 $</td></tr>
+        <tr><td>Lv2</td><td>3.750</td><td>1,50 $</td><td>2.250</td><td>0,90 $</td><td>2,40 $</td></tr>
+        <tr><td>Lv3</td><td>6.250</td><td>2,50 $</td><td>3.750</td><td>1,50 $</td><td>4,00 $</td></tr>
+        <tr><td>Lv4</td><td>10.000</td><td>4,00 $</td><td>6.000</td><td>2,40 $</td><td>6,40 $</td></tr>
+        <tr><td>Lv5</td><td>17.500</td><td>7,00 $</td><td>10.500</td><td>4,20 $</td><td>11,20 $</td></tr>
+        <tr><td>Lv6</td><td>25.000</td><td>10,00 $</td><td>15.000</td><td>6,00 $</td><td>16,00 $</td></tr>
+        <tr><td>Lv7</td><td>40.000</td><td>16,00 $</td><td>29.000</td><td>11,60 $</td><td>27,60 $</td></tr>
+        <tr><td>Lv8</td><td>52.500</td><td>21,00 $</td><td>37.500</td><td>15,00 $</td><td>36,00 $</td></tr>
+        <tr><td>Lv9</td><td>75.000</td><td>30,00 $</td><td>54.000</td><td>21,60 $</td><td>51,60 $</td></tr>
+        <tr><td>Lv10</td><td>90.000</td><td>36,00 $</td><td>75.000</td><td>30,00 $</td><td>66,00 $</td></tr>
+        <tr><td>Lv11</td><td>112.500</td><td>45,00 $</td><td>95.000</td><td>38,00 $</td><td>83,00 $</td></tr>
+        <tr><td>Lv12</td><td>135.000</td><td>54,00 $</td><td>110.000</td><td>44,00 $</td><td>98,00 $</td></tr>
+        <tr><td>Lv13</td><td>155.000</td><td>62,00 $</td><td>135.000</td><td>54,00 $</td><td>116,00 $</td></tr>
+        <tr><td>Lv14</td><td>180.000</td><td>72,00 $</td><td>157.500</td><td>63,00 $</td><td>135,00 $</td></tr>
+        <tr><td>Lv15</td><td>235.000</td><td>94,00 $</td><td>204.750</td><td>81,90 $</td><td>175,90 $</td></tr>
+        <tr><td>Lv16</td><td>305.000</td><td>122,00 $</td><td>270.000</td><td>108,00 $</td><td>230,00 $</td></tr>
+        <tr><td>Lv17</td><td>395.000</td><td>158,00 $</td><td>350.000</td><td>140,00 $</td><td>298,00 $</td></tr>
+        <tr><td>Lv18</td><td>515.000</td><td>206,00 $</td><td>450.000</td><td>180,00 $</td><td>386,00 $</td></tr>
+        <tr><td>Lv19</td><td>675.000</td><td>270,00 $</td><td>585.000</td><td>234,00 $</td><td>504,00 $</td></tr>
+        <tr><td>Lv20</td><td>875.000</td><td>350,00 $</td><td>750.000</td><td>300,00 $</td><td>650,00 $</td></tr>
+        <tr><td>Lv21</td><td>1.125.000</td><td>450,00 $</td><td>985.000</td><td>394,00 $</td><td>844,00 $</td></tr>
+        <tr><td>Lv22</td><td>1.300.000</td><td>520,00 $</td><td>1.165.000</td><td>466,00 $</td><td>986,00 $</td></tr>
+        <tr><td>Lv23</td><td>1.500.000</td><td>600,00 $</td><td>1.350.000</td><td>540,00 $</td><td>1.140,00 $</td></tr>
+        <tr><td>Lv24</td><td>1.687.500</td><td>675,00 $</td><td>1.545.000</td><td>618,00 $</td><td>1.293,00 $</td></tr>
+        <tr><td>Lv25</td><td>1.975.000</td><td>790,00 $</td><td>1.895.000</td><td>758,00 $</td><td>1.548,00 $</td></tr>
+        <tr><td>Lv26</td><td>2.250.000</td><td>900,00 $</td><td>2.180.000</td><td>872,00 $</td><td>1.772,00 $</td></tr>
+        <tr><td>Lv27</td><td>2.600.000</td><td>1.040,00 $</td><td>2.500.000</td><td>1.000,00 $</td><td>2.040,00 $</td></tr>
+        <tr><td>Lv28</td><td>3.000.000</td><td>1.200,00 $</td><td>2.880.000</td><td>1.152,00 $</td><td>2.352,00 $</td></tr>
+        <tr><td>Lv29</td><td>3.500.000</td><td>1.400,00 $</td><td>3.300.000</td><td>1.320,00 $</td><td>2.720,00 $</td></tr>
+        <tr><td>Lv30 (MAX)</td><td>4.000.000</td><td>1.600,00 $</td><td>3.800.000</td><td>1.520,00 $</td><td>3.120,00 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">* Maksimum haftalık: <strong>3.800.000 Kristal (≈ 1.520 $)</strong></p>
+
+  <div class="sub-title">Günlük 4 USD Sabit Bonus</div>
+  <div class="info-tbl">
+    <div class="info-row"><span class="info-key">Günlük Hedef</span><span>12.500 Kristal veya üzeri</span></div>
+    <div class="info-row"><span class="info-key">Dahil Gelirler</span><span>Hediye + Flash Chat + Flash Call gelirleri</span></div>
+    <div class="info-row"><span class="info-key">Ödül</span><span>4 USD / gün (günlük yatırılır)</span></div>
+  </div>
+  <div class="tbl-wrap th-gold">
+    <table>
+      <thead><tr><th>Süre</th><th>Gün</th><th>Toplam Bonus</th></tr></thead>
+      <tbody>
+        <tr><td>1 Hafta</td><td>7</td><td>28 $</td></tr>
+        <tr><td>1 Ay (30 gün)</td><td>30</td><td>120 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title">Ajans Yeni Yayıncı Bonusu</div>
+  <p class="note">Aylık <strong>20.000 Kristal veya üzeri</strong> gelir elde eden her yeni yayıncı için ajans 10 USD bonus kazanır.</p>
+  <div class="tbl-wrap th-purple">
+    <table>
+      <thead><tr><th>Geçerli Yeni Yayıncı Sayısı</th><th>Ajans Bonusu</th></tr></thead>
+      <tbody>
+        <tr><td>1 yayıncı</td><td>10 $</td></tr>
+        <tr><td>10 yayıncı</td><td>100 $</td></tr>
+        <tr><td>50 yayıncı</td><td>500 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Bonus aylık hesaplanır; takip eden ayın başında ödenir.</p>
+</div>
+
+<!-- ══ AJANS ══ -->
+<div id="sec-ajans" class="section">
+  <div class="sec-hdr"><div class="sec-num">4</div><div><div class="sec-title">Ajans Maaş Politikası</div><div class="sec-sub">Yayıncı gelirleri üzerinden komisyon — yayıncı gelirinden bağımsız</div></div></div>
+  <div class="info-tbl">
+    <div class="info-row"><span class="info-key">Dahil Gelirler</span><span>Hediye Gelirleri · Flash Chat Gelirleri</span></div>
+    <div class="info-row"><span class="info-key">Hariç Gelirler</span><span>Bonus Kristaller · Kampanya Ödülleri · Sistem Destekleri</span></div>
+    <div class="info-row"><span class="info-key">Salı Ödemesi</span><span>Ajans Komisyonu</span></div>
+    <div class="info-row"><span class="info-key">Cuma Ödemesi</span><span>Oda Destek Bonusları</span></div>
+    <div class="info-row"><span class="info-key">Aylık Ödeme</span><span>Alt Ajans Bonusları · Yeni Yayıncı Bonusu</span></div>
+  </div>
+  <div class="sub-title">Ajans Komisyon Tablosu (Haftalık)</div>
+  <p class="note">Tüm yayıncıların haftalık toplam Kristal geliri toplanır → kademe belirlenir → o kristal toplamının belirlenen yüzdesi komisyon olarak ödenir.</p>
+  <div class="tbl-wrap th-dark">
+    <table>
+      <thead><tr><th>Kademe</th><th>Toplam Haftalık Kristal</th><th>Komisyon %</th><th>Tahmini Komisyon $</th></tr></thead>
+      <tbody>
+        <tr><td>Lv1</td><td>25.000</td><td>% 52,5</td><td>5,25 $</td></tr>
+        <tr><td>Lv2</td><td>82.000</td><td>% 53,5</td><td>17,51 $</td></tr>
+        <tr><td>Lv3</td><td>150.000</td><td>% 54,5</td><td>32,70 $</td></tr>
+        <tr><td>Lv4</td><td>300.000</td><td>% 55,5</td><td>66,60 $</td></tr>
+        <tr><td>Lv5</td><td>720.000</td><td>% 56,5</td><td>162,72 $</td></tr>
+        <tr><td>Lv6</td><td>1.050.000</td><td>% 57,5</td><td>241,50 $</td></tr>
+        <tr><td>Lv7</td><td>1.462.500</td><td>% 58,5</td><td>342,58 $</td></tr>
+        <tr><td>Lv8</td><td>2.193.750</td><td>% 59,5</td><td>521,74 $</td></tr>
+        <tr><td>Lv9</td><td>3.400.000</td><td>% 60,5</td><td>819,60 $</td></tr>
+        <tr><td>Lv10</td><td>5.100.000</td><td>% 61,5</td><td>1.255,20 $</td></tr>
+        <tr><td>Lv11</td><td>7.650.000</td><td>% 62,5</td><td>1.912,50 $</td></tr>
+        <tr><td>Lv12</td><td>11.500.000</td><td>% 63,5</td><td>2.924,00 $</td></tr>
+        <tr><td>Lv13</td><td>17.250.000</td><td>% 64,5</td><td>4.456,50 $</td></tr>
+        <tr><td>Lv14</td><td>25.875.000</td><td>% 66,0</td><td>6.831,00 $</td></tr>
+        <tr><td>Lv15 (MAX)</td><td>40.000.000</td><td>% 67,5</td><td>10.800,00 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-purple">
+    <h4>Oda Destek — Yayıncı ile aynı anda bonus</h4>
+    <div class="callout-item">Yayıncı oda bonusunu kendi alır.</div>
+    <div class="callout-item">Ajans ayrıca oda destek bonusu alır — yayıncı gelirinden düşülmez.</div>
+    <div class="callout-item">Ödeme günü: Her Cuma.</div>
+  </div>
+  <div class="sub-title">Alt Ajans Programı</div>
+  <div class="check-list">
+    <div class="check-item"><span class="check-arrow">→</span><span>Alt ajans davet ederek ek komisyon geliri elde edebilirsiniz</span></div>
+    <div class="check-item"><span class="check-arrow">→</span><span>Ek büyüme bonusları ve performans destekleri sunulmaktadır</span></div>
+    <div class="check-item"><span class="check-arrow">→</span><span>Alt ajans bonusları <strong>aylık</strong> hesaplanır</span></div>
+  </div>
+</div>
+
+<!-- ══ YENİ AJANS ══ -->
+<div id="sec-yeniajans" class="section">
+  <div class="sec-hdr"><div class="sec-num">5</div><div><div class="sec-title">Yeni Ajans Maaş Politikası</div><div class="sec-sub">İlk 90 gün boyunca özel komisyon oranları ve ek destekler</div></div></div>
+  <div class="tbl-wrap th-purple">
+    <table>
+      <thead><tr><th>Dönem</th><th>Süre</th><th>Açıklama</th></tr></thead>
+      <tbody>
+        <tr><td>Başlangıç</td><td>0–30. Gün</td><td>En yüksek başlangıç komisyon oranları</td></tr>
+        <tr><td>Geçiş</td><td>30–90. Gün</td><td>İkinci aşama — hâlâ avantajlı</td></tr>
+        <tr><td>Standart</td><td>90. Gün sonrası</td><td>Normal ajans komisyon sistemi</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sub-title">Yeni Ajans Komisyon Tablosu</div>
+  <p class="note">Ajansın haftalık kristal hedefi; tüm yayıncıların <strong>hediye kristalleri</strong> ve <strong>Flash Chat</strong> kristallerini kapsar. Bonus kristaller hariçtir. Ödüller <strong>Salı</strong> günü dağıtılır.</p>
+  <div class="tbl-wrap th-dark">
+    <table>
+      <thead><tr><th>Haftalık Toplam Kristal Hedefi</th><th>İlk 30 Gün Komisyon %</th><th>30–90 Gün Komisyon %</th></tr></thead>
+      <tbody>
+        <tr><td>25.000</td><td>% 62</td><td>% 56,50</td></tr>
+        <tr><td>82.000</td><td>% 63</td><td>% 57,50</td></tr>
+        <tr><td>150.000</td><td>% 64</td><td>% 58,50</td></tr>
+        <tr><td>300.000</td><td>% 65</td><td>% 59,50</td></tr>
+        <tr><td>720.000</td><td>% 66</td><td>% 60,50</td></tr>
+        <tr><td>1.050.000</td><td>% 67</td><td>% 61,50</td></tr>
+        <tr><td>1.462.500</td><td>% 68</td><td>% 62,50</td></tr>
+        <tr><td>2.193.750</td><td>% 69</td><td>% 63,50</td></tr>
+        <tr><td>3.400.000</td><td>% 70</td><td>% 64,50</td></tr>
+        <tr><td>5.100.000</td><td>% 71</td><td>% 65,50</td></tr>
+        <tr><td>7.650.000</td><td>% 72</td><td>% 66,50</td></tr>
+        <tr><td>11.500.000</td><td>% 73</td><td>% 67,50</td></tr>
+        <tr><td>17.250.000</td><td>% 74</td><td>% 68,50</td></tr>
+        <tr><td>25.875.000</td><td>% 76</td><td>% 70,50</td></tr>
+        <tr><td>40.000.000 (MAX)</td><td>% 77</td><td>% 71,50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="yellow-box">⚡ <strong>İlk 30 gün:</strong> Yüksek başlangıç oranları uygulanır. &nbsp;|&nbsp; <strong>30–90. gün:</strong> İkinci aşama oranlarına geçilir. &nbsp;|&nbsp; <strong>90. gün sonrası:</strong> Standart ajans sistemi.</div>
+  <div class="sub-title">Yeni Ajans Avantajları</div>
+  <div class="check-list">
+    <div class="check-item"><span class="check-arrow">→</span><span>Yüksek başlangıç komisyon oranları (ilk 90 gün)</span></div>
+    <div class="check-item"><span class="check-arrow">→</span><span>Geçerli yeni yayıncı başına <strong>10 USD</strong> bonus (aylık)</span></div>
+    <div class="check-item"><span class="check-arrow">→</span><span>Oda destek bonusları — her <strong>Cuma</strong> ödenir</span></div>
+    <div class="check-item"><span class="check-arrow">→</span><span>Büyüme teşvikleri ve özel kampanyalara dahil edilme hakkı</span></div>
+  </div>
+</div>
+
+<!-- ══ ONELİNK ══ -->
+<div id="sec-onelink" class="section">
+  <div class="sec-hdr"><div class="sec-num">6</div><div><div class="sec-title">OneLink Davet Programı</div><div class="sec-sub">Kişisel davet linkin ile yeni kullanıcı getir, kristal kazan</div></div></div>
+  <div class="callout callout-purple">
+    <h4>OneLink nedir?</h4>
+    <div class="callout-item">Her kullanıcıya özel davet bağlantısıdır.</div>
+    <div class="callout-item">Davet edilen kullanıcı bu link üzerinden kayıt olduğunda sistem otomatik tanır ve ödülleri hesaplar.</div>
+  </div>
+  <div class="sub-title">⚡ Etkinlik 1 — Geçerli Kullanıcı Davet Et (1 Nisan – 30 Haziran 2026)</div>
+  <div class="tbl-wrap th-purple">
+    <table>
+      <thead><tr><th></th><th>Miktar</th></tr></thead>
+      <tbody>
+        <tr><td>Her geçerli kullanıcı daveti</td><td>875 Kristal</td></tr>
+        <tr><td>Aylık maksimum</td><td>375.000 Kristal (≈ 150 $)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Geçerli kullanıcı: Yeni erkek kullanıcı + etkinlik süresinde ≥2 gün aktif.</p>
+  <div class="sub-title">💰 Etkinlik 2 — Davet Et & Yükleme Ödülü Kazan</div>
+  <p class="note">Davet ettiğin kullanıcı yükleme hedefini tamamlarsa her iki taraf da ödül kazanır. Aylık max <strong>9.000 $</strong>. Ödeme: takip eden ayın ilk Cuma günü.</p>
+  <div class="tbl-wrap th-purple">
+    <table>
+      <thead><tr><th>Aylık Yükleme (Altın Coin)</th><th>Davet Eden (Kristal)</th><th>Davet Edilen (Altın Coin)</th></tr></thead>
+      <tbody>
+        <tr><td>50.000</td><td>25.000</td><td>0</td></tr>
+        <tr><td>100.000</td><td>50.000</td><td>0</td></tr>
+        <tr><td>200.000</td><td>100.000</td><td>0</td></tr>
+        <tr><td>300.000</td><td>225.000</td><td>24.000</td></tr>
+        <tr><td>425.000</td><td>320.000</td><td>34.000</td></tr>
+        <tr><td>800.000</td><td>600.000</td><td>64.000</td></tr>
+        <tr><td>1.500.000</td><td>1.125.000</td><td>120.000</td></tr>
+        <tr><td>5.000.000</td><td>3.500.000</td><td>350.000</td></tr>
+        <tr><td>8.000.000</td><td>5.600.000</td><td>560.000</td></tr>
+        <tr><td>12.000.000</td><td>9.000.000</td><td>840.000</td></tr>
+        <tr><td>20.000.000</td><td>15.000.000</td><td>1.400.000</td></tr>
+        <tr><td>30.000.000</td><td>22.500.000</td><td>2.100.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SVIP ══ -->
+<div id="sec-svip" class="section">
+  <div class="sec-hdr"><div class="sec-num">7</div><div><div class="sec-title">SVIP Welcome Package</div><div class="sec-sub">Rakip platformdan gelen yüksek harcamalı kullanıcılara özel 7 kademeli karşılama paketi</div></div></div>
+  <div class="callout callout-dark">
+    <h4>Doğrulama Zorunlu</h4>
+    <div class="callout-item">Ana ekrandan başlayan, yükleme/VIP sayfasını gösteren düzenlenmemiş ekran kaydı şarttır.</div>
+    <div class="callout-item">Doğrulama tamamlanmadan hiçbir paket verilmez.</div>
+    <div class="callout-item">Tier 7: AM ekibi doğrulamasından sonra 24 saat içinde kart verilir.</div>
+  </div>
+  <div class="sub-title">Kademe Eşleştirme</div>
+  <div class="tbl-wrap th-dark">
+    <table>
+      <thead><tr><th>Rakip Toplam Yükleme</th><th>Catchii Seviye</th><th>Paket</th></tr></thead>
+      <tbody>
+        <tr><td>100 $ – 500 $</td><td>Potansiyel Harcayıcı</td><td>Tier 1 — SVIP 2</td></tr>
+        <tr><td>500 $ – 1.500 $</td><td>Yükselen Harcayıcı</td><td>Tier 2 — SVIP 3</td></tr>
+        <tr><td>1.500 $ – 3.000 $</td><td>Çekirdek Harcayıcı</td><td>Tier 3 — SVIP 4</td></tr>
+        <tr><td>3.000 $ – 6.000 $</td><td>Gelişmiş Harcayıcı</td><td>Tier 4 — SVIP 5</td></tr>
+        <tr><td>6.000 $ – 10.000 $</td><td>Elit Harcayıcı</td><td>Tier 5 — SVIP 6</td></tr>
+        <tr><td>10.000 $ – 20.000 $</td><td>Zirve Harcayıcı</td><td>Tier 6 — SVIP 7</td></tr>
+        <tr><td>20.000 $+</td><td>Efsanevi Harcayıcı</td><td>Tier 7 — Doğrudan SVIP 8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sub-title">Paket Detayları</div>
+  <div class="tier-card"><div class="tier-hdr" style="background:linear-gradient(90deg,#3D1F8C,#6C3FC5)"><span class="tier-badge">TIER 1</span><span class="tier-name">"Yeni Kan" — SVIP 2</span><span class="tier-range">100–500 $</span></div><div class="tier-body"><div>💎 SVIP 2 Deneme Kartı (30 Gün)</div><div>🎮 2.500 Coin Oyun Kuponu</div><div class="tier-stage">Aşama 1: Hemen 250 Coin | Aşama 2: 50.000 Coin sonrası 2.250 Coin (7 gün)</div></div></div>
+  <div class="tier-card"><div class="tier-hdr" style="background:linear-gradient(90deg,#4527A0,#7B52E0)"><span class="tier-badge">TIER 2</span><span class="tier-name">"Yükselen Yıldız" — SVIP 3</span><span class="tier-range">500–1.500 $</span></div><div class="tier-body"><div>💎 SVIP 3 Deneme Kartı (30 Gün)</div><div>🖼 "Yükselen Yıldız" Çerçeve (30 Gün)</div><div>🎮 6.000 Coin Kuponu</div><div class="tier-stage">Aşama 1: Hemen 600 Coin | Aşama 2: 100.000 Coin sonrası 5.400 Coin (7 gün)</div></div></div>
+  <div class="tier-card"><div class="tier-hdr" style="background:linear-gradient(90deg,#1565C0,#2196F3)"><span class="tier-badge">TIER 3</span><span class="tier-name">"Elit Güç" — SVIP 4</span><span class="tier-range">1.500–3.000 $</span></div><div class="tier-body"><div>💎 SVIP 4 Deneme Kartı (30 Gün)</div><div>✨ Premium Dinamik Giriş Efekti (30 Gün)</div><div>🎮 14.000 Coin Kuponu</div><div class="tier-stage">Aşama 1: Hemen 2.100 Coin | Aşama 2: 200.000 Coin sonrası 11.900 Coin (7 gün)</div></div></div>
+  <div class="tier-card"><div class="tier-hdr" style="background:linear-gradient(90deg,#00695C,#00897B)"><span class="tier-badge">TIER 4</span><span class="tier-name">"Yüce Kraliyet" — SVIP 5</span><span class="tier-range">3.000–6.000 $</span></div><div class="tier-body"><div>💎 SVIP 5 Deneme Kartı (30 Gün)</div><div>🖼 Özel Çerçeve + Dinamik Giriş (30 Gün)</div><div>🎮 28.000 Coin Kuponu</div><div class="tier-stage">Aşama 1: Hemen 5.600 Coin | Aşama 2: 350.000 Coin sonrası 22.400 Coin (7 gün)</div></div></div>
+  <div class="tier-card"><div class="tier-hdr" style="background:linear-gradient(90deg,#E65100,#F57C00)"><span class="tier-badge">TIER 5</span><span class="tier-name">"Hükmedici" — SVIP 6</span><span class="tier-range">6.000–10.000 $</span></div><div class="tier-body"><div>💎 SVIP 6 Deneme Kartı (30 Gün)</div><div>🏷 Premium Kısa ID Rezervasyonu</div><div>🎮 45.000 Coin Kuponu</div><div class="tier-stage">Aşama 1: Hemen 9.000 Coin | Aşama 2: 500.000 Coin sonrası 36.000 Coin (7 gün)</div></div></div>
+  <div class="tier-card"><div class="tier-hdr" style="background:linear-gradient(90deg,#B71C1C,#E53935)"><span class="tier-badge">TIER 6</span><span class="tier-name">"Kralın Gelişi" — SVIP 7</span><span class="tier-range">10.000–20.000 $</span></div><div class="tier-body"><div>💎 SVIP 7 Deneme Kartı (30 Gün)</div><div>🎁 Özelleştirilmiş Hediye Sessiz (30 Gün)</div><div>🎮 72.000 Coin Kuponu</div><div class="tier-stage">Aşama 1: Hemen 18.000 Coin | Aşama 2: 750.000 Coin sonrası 54.000 Coin (7 gün)</div></div></div>
+  <div class="tier-card legendary"><div class="tier-hdr" style="background:linear-gradient(90deg,#7B4F00,#F5A623)"><span class="tier-badge">TIER 7</span><span class="tier-name">"Efsanevi Göç" — Doğrudan SVIP 8</span><span class="tier-range">20.000 $+</span></div><div class="tier-body legendary-bg"><div>💎 SVIP 8 Deneme Kartı (30 Gün)</div><div>🎁 Özelleştirilmiş Hediye Sesli (30 Gün)</div><div>🎮 100.000 Coin Kuponu</div><div>⏱ 24 saat içinde manuel verilir</div><div class="tier-stage">Aşama 1: Hemen 30.000 Coin | Aşama 2: 1.000.000 Coin sonrası 70.000 Coin (7 gün)</div><div class="tier-challenge">🏆 30 gün içinde 5.000 $ yükleme → SVIP 8 kalıcı!</div></div></div>
+</div>
+
+<!-- ══ TRANSFER ══ -->
+<div id="sec-transfer" class="section">
+  <div class="sec-hdr"><div class="sec-num">🔄</div><div><div class="sec-title">Ajans & Yayıncı Transfer Kuralları</div><div class="sec-sub">Yayıncı transferleri ve ajans açılışı için geçerli kurallar</div></div></div>
+
+  <div class="sub-title">1) Normal Yayıncı Transferi</div>
+  <div class="callout callout-green"><h4>Ücretsiz Transfer Şartları</h4><div class="callout-item">Son 6 ay içerisinde yayın yapmamışsa</div><div class="callout-item">Son 6 ay içerisinde gelir elde etmemişse</div></div>
+  <p class="note">Transfer Ücreti: <strong>Ücretsiz</strong></p>
+
+  <div class="sub-title">2) Aktif Yayıncı Transferi</div>
+  <p class="note">Son 6 ay içinde aktif yayın yapan veya gelir elde eden yayıncılar için transfer ücreti uygulanır.</p>
+  <div class="tbl-wrap th-purple">
+    <table>
+      <thead><tr><th>Yayıncı Cinsi</th><th>Transfer Ücreti Hesabı</th></tr></thead>
+      <tbody>
+        <tr><td>👩 Kadın Yayıncı</td><td>Geçmiş 8 haftalık ortalama gelir × 10</td></tr>
+        <tr><td>👨 Erkek Yayıncı</td><td>Geçmiş 8 haftalık ortalama gelir × 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Ödeme tamamlandıktan sonra transfer işlemi onaylanacaktır.</p>
+
+  <div class="sub-title">3) Ajans Açmak İçin Transfer</div>
+  <div class="check-list">
+    <div class="check-item"><span class="check-arrow">→</span><span>Yeni ajans, ana ajansın <strong>alt ajansı (Sub Agency)</strong> olarak 1 ay açılır</span></div>
+    <div class="check-item"><span class="check-arrow">→</span><span>Ana ajans, alt ajansdan 1 ay boyunca alt ajans komisyonu alır</span></div>
+    <div class="check-item"><span class="check-arrow">→</span><span>Ekstra transfer ücreti uygulanmaz</span></div>
+  </div>
+
+  <div class="sub-title">4) İlk 7 Gün Şartı</div>
+  <div class="yellow-box" style="border:1.5px solid #F5A623;padding:14px 16px">⚡ <strong>Ajans açıldıktan sonra ilk 7 gün içerisinde 10 yeni yayıncı getirilmesi zorunludur!</strong><br><br>Bu yayıncılar: daha önce hiçbir ajansa kayıt olmamış · tamamen yeni hesaplar · aktif yayın yapan kullanıcılar olmalıdır.</div>
+
+  <div class="sub-title">5) Şart Sağlanmazsa</div>
+  <div class="warn-box"><h4>⚠ Aşağıdaki yaptırımlar uygulanır</h4><div class="warn-item">• Transfer işlemi işleme alınmaz</div><div class="warn-item">• Ajans aktif statü kazanmaz</div><div class="warn-item">• Ana ajanstan hiçbir yayıncı transfer edilemez</div><div class="warn-item">• 10 aktif yayıncı eklemeden ana ajans komisyon alamaz, yayıncı ana ajanstan hesabını transfer edemez</div></div>
+
+  <div class="sub-title">6) Ana Ajanstan Yayıncı Taşıma</div>
+  <div class="check-list">
+    <div class="check-item"><span class="check-arrow">→</span><span>(A/B/C) Seviye normal transfer kuralları geçerli olur</span></div>
+    <div class="check-item"><span class="check-arrow">→</span><span>Transfer almak istediğiniz yayıncıların transfer ücreti ana ajansa ödenmelidir</span></div>
+  </div>
+  <div style="background:#FEF2F2;border:1px solid #EF4444;border-radius:10px;padding:10px 14px;font-size:13px;color:#EF4444;font-weight:600;margin-top:16px">⚠ Not: SVIP destekçiler ajans açamaz ya da yayıncı olamaz.</div>
+</div>
+
+<!-- ══ BD / ALT AJANS ══ -->
+<div id="sec-bd" class="section">
+  <div class="sec-hdr"><div class="sec-num">📊</div><div><div class="sec-title">Haftalık Davet Maaş Politikası (BD)</div><div class="sec-sub">Haftalık Ajans Bonusu · Etkinlik dönemi: 26 Ocak 2026 – 31 Mart 2026</div></div></div>
+
+  <div class="callout callout-dark">
+    <h4>Temel Kurallar</h4>
+    <div class="callout-item">Alt ajanslardaki yayıncıların haftalık kristal geliri yalnızca <strong>hediye kristalleri</strong> ve <strong>Flash Chat kristallerini</strong> kapsar — ödül kristalleri gelir hesabına dahil edilmez.</div>
+    <div class="callout-item">Ana ajans, alt ajansların gelirinden <strong>ilk üç ay boyunca</strong> komisyon alır.</div>
+    <div class="callout-item">Ana ajans birden fazla alt ajans yönetiyorsa, her alt ajansın komisyonu <strong>ayrı ayrı</strong> hesaplanır.</div>
+    <div class="callout-item">Alt ajanslar yalnızca <strong>tek seviye</strong> genişleme yapabilir — çok seviyeli genişlemeye izin verilmez.</div>
+    <div class="callout-item">Her hafta bitiminde alt ajans bonusları hesaplanır ve gönderilir.</div>
+  </div>
+
+  <div class="sub-title">Alt Ajans Komisyon Tablosu</div>
+  <p class="note"><strong>Alt Ajans Haftalık Toplam Kristal Kazancı</strong> üzerinden ana ajansa ödenen komisyon oranı.</p>
+  <div class="tbl-wrap th-dark">
+    <table>
+      <thead><tr><th>Alt Ajans Haftalık Toplam Kristal</th><th>Komisyon Oranı</th><th>Tahmini Kazanç $</th></tr></thead>
+      <tbody>
+        <tr><td>25.000</td><td>% 17,00</td><td>1,70 $</td></tr>
+        <tr><td>82.000</td><td>% 18,00</td><td>5,90 $</td></tr>
+        <tr><td>150.000</td><td>% 19,00</td><td>11,40 $</td></tr>
+        <tr><td>300.000</td><td>% 20,00</td><td>24,00 $</td></tr>
+        <tr><td>720.000</td><td>% 21,00</td><td>60,48 $</td></tr>
+        <tr><td>1.050.000</td><td>% 22,00</td><td>92,40 $</td></tr>
+        <tr><td>1.462.500</td><td>% 23,00</td><td>134,55 $</td></tr>
+        <tr><td>2.193.750</td><td>% 18,00</td><td>158,35 $</td></tr>
+        <tr><td>3.400.000</td><td>% 18,00</td><td>244,80 $</td></tr>
+        <tr><td>5.100.000</td><td>% 17,00</td><td>347,00 $</td></tr>
+        <tr><td>7.650.000</td><td>% 17,00</td><td>520,20 $</td></tr>
+        <tr><td>11.500.000</td><td>% 16,00</td><td>736,00 $</td></tr>
+        <tr><td>17.250.000</td><td>% 16,00</td><td>1.104,00 $</td></tr>
+        <tr><td>25.875.000</td><td>% 15,00</td><td>1.554,75 $</td></tr>
+        <tr><td>40.000.000 (MAX)</td><td>% 15,00</td><td>2.400,00 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title">Kazanç Örneği</div>
+  <div style="background:#EDE8FA;border-radius:12px;padding:16px 18px;margin-bottom:16px">
+    <div style="font-weight:700;font-size:13px;color:#3D1F8C;margin-bottom:12px">Ana ajans A'nın üç alt ajansı var: B, C ve D</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+      <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid #E2D9F3;display:flex;justify-content:space-between;align-items:center;font-size:13px">
+        <span><strong>Alt Ajans B</strong> — 60 $ gelir</span>
+        <span style="color:#6C3FC5;font-weight:700">% 19 × 60 $ = <strong>11 $</strong></span>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid #E2D9F3;display:flex;justify-content:space-between;align-items:center;font-size:13px">
+        <span><strong>Alt Ajans C</strong> — 500 $ gelir</span>
+        <span style="color:#6C3FC5;font-weight:700">% 22 × 500 $ = <strong>110 $</strong></span>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid #E2D9F3;display:flex;justify-content:space-between;align-items:center;font-size:13px">
+        <span><strong>Alt Ajans D</strong> — 1.000 $ gelir</span>
+        <span style="color:#6C3FC5;font-weight:700">% 18 × 1.000 $ = <strong>180 $</strong></span>
+      </div>
+    </div>
+    <div style="background:#22C55E;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:700;font-size:14px">
+      <span>Ana Ajans A Toplam Komisyon</span>
+      <span style="font-size:20px">301 $</span>
+    </div>
+  </div>
+
+  <div class="sub-title">Davet Edilen Ajans Büyüme Bonusu</div>
+  <p class="note">Davet ettiğin ajans 3 ay içinde aşağıdaki toplam gelir kotasına ulaşırsa sana ek ödeme yapılır.</p>
+  <div class="tbl-wrap th-dark">
+    <table>
+      <thead><tr><th>3 Aylık Toplam Gelir Kotası</th><th>Davet Eden Ajansa Ek Ödeme</th></tr></thead>
+      <tbody>
+        <tr><td>10.000.000 Kristal</td><td>+50 $</td></tr>
+        <tr><td>25.000.000 Kristal</td><td>+100 $</td></tr>
+        <tr><td>50.000.000 Kristal</td><td>+200 $</td></tr>
+        <tr><td>100.000.000 Kristal</td><td>+400 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-item"><div class="stat-lbl">Max Haftalık Komisyon</div><div class="stat-val">2.400 $</div><div class="stat-sub">40M kristal seviyesi · % 15</div></div>
+    <div class="stat-item"><div class="stat-lbl">Büyüme Bonusu (Max)</div><div class="stat-val">+400 $</div><div class="stat-sub">3 ayda 100M kristal kotası</div></div>
+    <div class="stat-item last"><div class="stat-lbl">Komisyon Süresi</div><div class="stat-val">3 Ay</div><div class="stat-sub">İlk 3 ay boyunca geçerli</div></div>
+  </div>
+
+  <div class="warn-box">
+    <h4>⚠ Önemli Kısıtlamalar</h4>
+    <div class="warn-item">• Alt ajanslar yalnızca tek seviye genişleyebilir — çok seviyeli zincir yasaktır</div>
+    <div class="warn-item">• Ödül kristalleri gelir hesabına dahil edilmez</div>
+    <div class="warn-item">• Komisyon yalnızca ilk 3 ay boyunca geçerlidir</div>
+    <div class="warn-item">• Etkinlik dönemi: 26 Ocak 2026 – 31 Mart 2026</div>
+  </div>
+</div>
+
+<!-- ══ AKTİF AJANS AYLIK SIRALAMA ══ -->
+<div id="sec-aktifsiralama" class="section">
+  <div class="sec-hdr"><div class="sec-num">🏆</div><div><div class="sec-title">Aktif Ajans Aylık Sıralaması</div><div class="sec-sub">Acente Hediyesi Kristal Gelir Liderlik Tablosu</div></div></div>
+
+  <div class="callout callout-dark">
+    <h4>📋 Kurallar</h4>
+    <div class="callout-item">Etkinlik dönemi: Her ayın 1'i 00:00 – son gün 23:59:59 (UTC+3)</div>
+    <div class="callout-item">Etkinlik <strong>sadece alınan hediye kristal</strong> miktarını içerir — Flash Chat ile kazanılan kristal dahil edilmez.</div>
+    <div class="callout-item">Etkinlik ödülleri, etkinlik sona erdikten sonra <strong>7 iş günü</strong> içinde dağıtılacak ve kristal ödülleri acentenin hesabına yatırılacaktır.</div>
+    <div class="callout-item">Lütfen yayıncıyı hesabınızdan kaldırmayı dikkatlice düşünün — platform, temsilcinin kişisel eylemlerinden kaynaklanan veri kaybından sorumlu olmayacaktır.</div>
+    <div class="callout-item">Ödül alabilmek için ajanstan <strong>600.000 veya daha fazla kristal</strong> toplanması gerekiyor.</div>
+  </div>
+
+  <div class="sub-title">🏅 Ödül Tablosu</div>
+  <div class="tbl-wrap th-dark">
+    <table>
+      <thead><tr><th>Sıralama</th><th>Kristal Ödülü</th><th>Özel Avatar Çerçevesi</th><th>Giriş Efekti</th><th>Rozet</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:800;font-size:15px">🥇 TOP 1</td>
+          <td style="font-weight:800;color:#F5A623;font-size:15px">100 $ (Kristal)</td>
+          <td>30 Gün</td><td>30 Gün</td><td>30 Gün</td>
+        </tr>
+        <tr>
+          <td style="font-weight:800;font-size:15px">🥈 TOP 2</td>
+          <td style="font-weight:800;color:#A0A0B0;font-size:15px">50 $ (Kristal)</td>
+          <td>20 Gün</td><td>20 Gün</td><td>20 Gün</td>
+        </tr>
+        <tr>
+          <td style="font-weight:800;font-size:15px">🥉 TOP 3</td>
+          <td style="font-weight:800;color:#CD7F32;font-size:15px">30 $ (Kristal)</td>
+          <td>15 Gün</td><td>15 Gün</td><td>15 Gün</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Ödüller USD karşılığı kristal olarak temsilci hesabına dağıtılır.</p>
+
+  <div class="sub-title">🎖 Özel Ödüller</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+    <div style="background:#1A1030;border:1px solid #6C3FC5;border-radius:12px;padding:14px 16px">
+      <div style="font-weight:700;font-size:13px;color:#F5A623;margin-bottom:8px">🏆 En İyi Yeni Ajans Ödülü</div>
+      <div style="font-size:22px;font-weight:900;color:#fff;margin-bottom:6px">30 $ + Çerçeve</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.6);line-height:1.6">
+        • 21/02–31/03/2026 tarihleri arasında sözleşme imzalayan yeni ajans<br>
+        • En yüksek hediye kristali gelirine sahip<br>
+        • Minimum <strong style="color:#F5A623">300.000 kristal</strong> gelir şartı
+      </div>
+    </div>
+    <div style="background:#1A1030;border:1px solid #22C55E;border-radius:12px;padding:14px 16px">
+      <div style="font-weight:700;font-size:13px;color:#22C55E;margin-bottom:8px">🎯 En Etkili Yeni Yayıncı Davet Eden Ajans</div>
+      <div style="font-size:22px;font-weight:900;color:#fff;margin-bottom:6px">40 $ + Çerçeve</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.6);line-height:1.6">
+        • Etkili yeni yayıncı = aylık geliri 7.500 kristalden fazla olan + 01/03–31/03 tarihleri arasında sözleşme imzalayan<br>
+        • Minimum <strong style="color:#22C55E">20 etkili yeni yayıncı</strong> davet edilmeli
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <h4>⚠ Geçersiz Sayılan Durumlar</h4>
+    <div class="warn-item">• Ajans veya yayıncı olmak için birden fazla hesap açmak yasaktır</div>
+    <div class="warn-item">• Yasa dışı yollarla ödül elde etmek her türlü eylem yasaktır</div>
+    <div class="warn-item">• Resmi ekip tüm yorumlama haklarını saklı tutar</div>
+  </div>
+</div>
+
+<!-- ══ YENİ AJANS HAFTALIK SIRALAMA ══ -->
+<div id="sec-yenisiralama" class="section">
+  <div class="sec-hdr"><div class="sec-num">🥇</div><div><div class="sec-title">Yeni Ajans Haftalık Sıralaması</div><div class="sec-sub">Yeni Ajansını Zirveye Taşı! — Haftalık Ajans Bonusu</div></div></div>
+
+  <!-- Ödül podyumu -->
+  <div style="background:linear-gradient(135deg,#1A0030,#3D1F8C);border-radius:14px;padding:20px;margin-bottom:16px;text-align:center">
+    <div style="font-size:13px;color:rgba(255,255,255,.7);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px">🏆 Haftalık Ödüller</div>
+    <div style="display:flex;align-items:flex-end;justify-content:center;gap:12px;margin-bottom:16px">
+      <div style="background:rgba(176,196,222,.15);border:1px solid #9BB8D8;border-radius:10px;padding:14px 20px;text-align:center">
+        <div style="font-size:11px;color:#9BB8D8;font-weight:700;margin-bottom:6px">🥈 2. SIRALAMA</div>
+        <div style="font-size:26px;font-weight:900;color:#C0D0E0">50.000</div>
+        <div style="font-size:12px;color:#9BB8D8">Kristal</div>
+      </div>
+      <div style="background:rgba(255,215,0,.15);border:2px solid #F5A623;border-radius:10px;padding:18px 24px;text-align:center">
+        <div style="font-size:11px;color:#F5A623;font-weight:700;margin-bottom:6px">🥇 1. SIRALAMA</div>
+        <div style="font-size:32px;font-weight:900;color:#FFD700">100.000</div>
+        <div style="font-size:12px;color:#F5A623">Kristal</div>
+      </div>
+      <div style="background:rgba(205,127,50,.15);border:1px solid #CD7F32;border-radius:10px;padding:14px 20px;text-align:center">
+        <div style="font-size:11px;color:#CD7F32;font-weight:700;margin-bottom:6px">🥉 3. SIRALAMA</div>
+        <div style="font-size:26px;font-weight:900;color:#CD7F32">25.000</div>
+        <div style="font-size:12px;color:#CD7F32">Kristal</div>
+      </div>
+    </div>
+    <div style="background:rgba(245,166,35,.2);border:1px solid #F5A623;border-radius:8px;padding:8px 16px;display:inline-block">
+      <span style="color:#F5A623;font-weight:800;font-size:14px">🪙 En Az 300.000 Haftalık Coins Şartı!</span>
+    </div>
+  </div>
+
+  <div class="callout callout-dark">
+    <h4>📋 Kurallar</h4>
+    <div class="callout-item">Etkinlik yalnızca kayıt olduktan sonraki <strong>1 ay içindeki</strong> yeni ajanslara açıktır.</div>
+    <div class="callout-item">Sıralama hesaplama süresi her Pazartesi 00:00:00 – Pazar 23:59:59 (UTC+3).</div>
+    <div class="callout-item">Örnek: 11 Haziran'da kayıt oldunuzsa, 8–14 Haziran haftasının sıralamasına dahil edilirsiniz. <strong>Toplamda dört hafta</strong> boyunca aktivite sıralama ödüllerine katılabilirsiniz.</div>
+    <div class="callout-item">Sıralama, haftalık toplam <strong>coins performansına</strong> göre yapılır.</div>
+    <div class="callout-item">Ödül alabilmek için ajansın haftalık en az <strong>300.000 coins</strong> elde etmesi gerekmektedir.</div>
+    <div class="callout-item">En yüksek coins toplayan ajans 1. sırayı, ikinci en yüksek 2. sırayı, üçüncü en yüksek 3. sırayı alır.</div>
+    <div class="callout-item">İlk 3 sırada yer alsa bile 300.000 coins kotasına ulaşamayan ajans ödül almaya hak kazanamaz.</div>
+    <div class="callout-item">Kullanılmayan ödüller bir sonraki sıraya aktarılmaz.</div>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-item"><div class="stat-lbl">1. Sıra Ödülü</div><div class="stat-val">100.000</div><div class="stat-sub">Kristal ≈ 40 $</div></div>
+    <div class="stat-item"><div class="stat-lbl">2. Sıra Ödülü</div><div class="stat-val">50.000</div><div class="stat-sub">Kristal ≈ 20 $</div></div>
+    <div class="stat-item last"><div class="stat-lbl">Min. Coins Şartı</div><div class="stat-val">300.000</div><div class="stat-sub">Haftalık coins</div></div>
+  </div>
+
+  <div class="yellow-box" style="margin-top:12px">
+    ⚡ <strong>Süre:</strong> Kayıt sonrası yalnızca ilk 4 hafta geçerlidir. Bu süreyi maksimum değerlendirin — her hafta aktif performans gösterin!
+  </div>
+</div>
+
+<!-- ══ KURALLAR ══ -->
+<div id="sec-kurallar" class="section">
+  <div class="sec-hdr"><div class="sec-num">8</div><div><div class="sec-title">Geçersiz Durumlar & Kurallar</div><div class="sec-sub">İhlal tespitinde bonuslar iptal edilir, hesap askıya alınabilir</div></div></div>
+  <div class="warn-box"><h4>⚠ Aşağıdaki durumlar geçersiz sayılır</h4><div class="warn-item">• Çoklu hesap kullanımı</div><div class="warn-item">• Aynı cihazdan birden fazla kayıt</div><div class="warn-item">• Emülatör kullanımı</div><div class="warn-item">• Sahte trafik / bot aktivitesi</div><div class="warn-item">• Sahte yükleme veya sahte işlem</div><div class="warn-item">• Sahte yayın içeriği</div><div class="warn-item">• Sahte belge veya düzenlenmiş ekran görüntüsü</div><div class="warn-item">• Platform kurallarına aykırı her türlü davranış</div></div>
+  <div class="callout callout-purple"><h4>Hatırlatma</h4><div class="callout-item">Tüm bonuslar yalnızca geçerli, organik gelirler üzerinden hesaplanır.</div><div class="callout-item">Şüpheli aktivite tespitinde hesap geçici olarak dondurulabilir.</div><div class="callout-item">İtirazlar için Catchii destek ekibiyle iletişime geçin.</div></div>
+</div>
+
+<!-- ══ ÖZET ══ -->
+<div id="sec-ozet" class="section">
+  <div class="sec-hdr"><div class="sec-num">★</div><div><div class="sec-title">Kazanç Senaryoları</div><div class="sec-sub">Gerçekçi örneklerle Catchii TR'de ne kadar kazanabilirsin?</div></div></div>
+
+  <div style="background:linear-gradient(135deg,#3D1F8C,#6C3FC5);border-radius:14px;padding:20px;margin-bottom:20px;text-align:center">
+    <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:6px;letter-spacing:.05em;text-transform:uppercase;font-weight:600">💡 Bilmeni İstiyoruz</div>
+    <div style="font-size:18px;font-weight:800;color:#fff;line-height:1.4;margin-bottom:8px">Mikrofonu aç, kullanıcıları aktif karşıla.<br><span style="color:#F5A623">Gelirin katlanır, odan zirveye çıkar.</span></div>
+    <div style="font-size:13px;color:rgba(255,255,255,.75);max-width:480px;margin:0 auto">Aktif yayıncılar odasını üst sıralarda sabitleyor — bu da daha fazla izleyici, daha fazla hediye, daha yüksek maaş demek.</div>
+  </div>
+
+  <!-- Senaryo 1 -->
+  <div class="scenario-card">
+    <div class="scenario-hdr" style="background:linear-gradient(90deg,#3D1F8C,#6C3FC5)">
+      <div><div class="scenario-title">🎙 Yeni Yayıncı — İlk 21 Gün</div><div class="scenario-sub">Günde 3-4 saat aktif yayın · Flash Chat aktif · Lv9 hedef</div></div>
+      <div style="text-align:right"><div class="scenario-total-val" style="color:#F5A623">~120 $</div><div class="scenario-total-lbl">haftalık tahmini</div></div>
+    </div>
+    <div class="scenario-body">
+      <div class="scenario-row"><span>🏠 Ses Odası Hedef Geliri (Lv9)</span><div class="scenario-row-right"><span class="scenario-row-kr">75.000 Kristal</span><span class="scenario-row-usd">30,00 $</span></div></div>
+      <div class="scenario-row"><span>🎁 Ses Odası Haftalık Bonus (Lv9)</span><div class="scenario-row-right"><span class="scenario-row-kr">54.000 Kristal</span><span class="scenario-row-usd">21,60 $</span></div></div>
+      <div class="scenario-row"><span>💬 Flash Chat (Lv6 Haftalık Bonus)</span><div class="scenario-row-right"><span class="scenario-row-kr">25.000 Kristal</span><span class="scenario-row-usd">17,00 $</span></div></div>
+      <div class="scenario-row"><span>📞 Flash Call (30 dk/gün × 7)</span><div class="scenario-row-right"><span class="scenario-row-kr">52.500 Kristal</span><span class="scenario-row-usd">21,00 $</span></div></div>
+      <div class="scenario-row"><span>✨ Yeni Yayıncı Sabit Bonus (7 gün)</span><div class="scenario-row-right"><span class="scenario-row-kr">—</span><span class="scenario-row-usd">28,00 $</span></div></div>
+      <div class="scenario-sum"><span>Haftalık Toplam</span><span class="scenario-sum-val">~117,60 $</span></div>
+      <p class="note" style="margin-top:8px">📅 Aylık tahmini: <strong style="color:#3D1F8C">~470 $</strong> &nbsp;|&nbsp; Yeni yayıncı bonusu 21. günde sona erer, sonrasında ~90 $/hafta</p>
+    </div>
+  </div>
+
+  <!-- Senaryo 2 -->
+  <div class="scenario-card">
+    <div class="scenario-hdr" style="background:linear-gradient(90deg,#1565C0,#2196F3)">
+      <div><div class="scenario-title">🏆 Deneyimli Yayıncı — Lv17</div><div class="scenario-sub">Günde 5+ saat · Oda sahibi · Aktif kullanıcı karşılama</div></div>
+      <div style="text-align:right"><div class="scenario-total-val" style="color:#F5A623">~700 $</div><div class="scenario-total-lbl">haftalık tahmini</div></div>
+    </div>
+    <div class="scenario-body">
+      <div class="scenario-row"><span>🏠 Ses Odası Hedef Geliri (Lv17)</span><div class="scenario-row-right"><span class="scenario-row-kr">875.000 Kristal</span><span class="scenario-row-usd">350,00 $</span></div></div>
+      <div class="scenario-row"><span>🎁 Ses Odası Haftalık Bonus (Lv17)</span><div class="scenario-row-right"><span class="scenario-row-kr">375.000 Kristal</span><span class="scenario-row-usd">150,00 $</span></div></div>
+      <div class="scenario-row"><span>💬 Flash Chat (Lv7 Max Bonus)</span><div class="scenario-row-right"><span class="scenario-row-kr">75.000 Kristal</span><span class="scenario-row-usd">51,00 $</span></div></div>
+      <div class="scenario-row"><span>📞 Flash Call (30 dk/gün × 7)</span><div class="scenario-row-right"><span class="scenario-row-kr">52.500 Kristal</span><span class="scenario-row-usd">21,00 $</span></div></div>
+      <div class="scenario-row"><span>🏠 Oda Sahibi Bonusu (Lv7)</span><div class="scenario-row-right"><span class="scenario-row-kr">145.000 Kristal</span><span class="scenario-row-usd">58,00 $</span></div></div>
+      <div class="scenario-sum"><span>Haftalık Toplam</span><span class="scenario-sum-val">~630,00 $</span></div>
+      <p class="note" style="margin-top:8px">📅 Aylık tahmini: <strong style="color:#3D1F8C">~2.520 $</strong></p>
+    </div>
+  </div>
+
+  <!-- Senaryo 3 -->
+  <div class="scenario-card" style="border:1.5px solid #F5A623">
+    <div class="scenario-hdr" style="background:linear-gradient(90deg,#7B4F00,#F5A623)">
+      <div><div class="scenario-title">🏢 Ajans — 10 Aktif Yayıncı</div><div class="scenario-sub">Ortalama Lv6 performans · Aylık tahmini gelir</div></div>
+      <div style="text-align:right"><div class="scenario-total-val">~782 $+</div><div class="scenario-total-lbl">aylık tahmini</div></div>
+    </div>
+    <div class="scenario-body">
+      <div class="scenario-row"><span>💰 Komisyon (10 yayıncı × ~300 $ gelir)</span><div class="scenario-row-right"><span class="scenario-row-usd">~300,00 $</span></div></div>
+      <div class="scenario-row"><span>🏠 Oda Destek Bonusu (Lv6 × 10)</span><div class="scenario-row-right"><span class="scenario-row-usd">~382,00 $</span></div></div>
+      <div class="scenario-row"><span>✨ Yeni Yayıncı Bonusu (10 × 10 $)</span><div class="scenario-row-right"><span class="scenario-row-usd">100,00 $</span></div></div>
+      <div class="scenario-row"><span>🔗 Alt Ajans Komisyonu</span><div class="scenario-row-right"><span class="scenario-row-usd">Değişken</span></div></div>
+      <div class="scenario-sum"><span>Aylık Toplam (min.)</span><span class="scenario-sum-val">~782 $+</span></div>
+      <p class="note" style="margin-top:8px">📈 50 yayıncıya çıkarsan: <strong style="color:#3D1F8C">~3.910 $+/ay</strong> · Yayıncı sayısı arttıkça komisyon kademesi de yükselir</p>
+    </div>
+  </div>
+
+  <!-- Aktif vs Pasif -->
+  <div style="background:linear-gradient(135deg,#1A1030,#3D1F8C);border-radius:14px;padding:18px 20px;margin-bottom:20px">
+    <div style="font-weight:800;font-size:15px;color:#F5A623;margin-bottom:12px">🎤 Mikrofonu Aç — Farkı Gör</div>
+    <div class="avp-grid">
+      <div class="avp-card" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)">
+        <div style="font-weight:700;font-size:13px;color:rgba(255,255,255,.6);margin-bottom:6px">😐 Pasif Yayıncı</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:8px;line-height:1.5">Sadece arka planda yayın — izleyici giriş yapar, kimse karşılamaz</div>
+        <div style="font-size:12px;font-weight:700;color:#EF4444">Düşük hediye · Alt sıra oda</div>
+      </div>
+      <div class="avp-card" style="background:rgba(108,63,197,.4);border:1px solid #6C3FC5">
+        <div style="font-weight:700;font-size:13px;color:#F5A623;margin-bottom:6px">🔥 Aktif Yayıncı</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:8px;line-height:1.5">Kullanıcıları ismiyle karşıla, etkileşim kur, sohbet aç</div>
+        <div style="font-size:12px;font-weight:700;color:#22C55E">Yüksek hediye · Oda zirveye çıkar</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:rgba(255,255,255,.6);text-align:center">Oda sıralaması = coin geliri → daha üst sıra = daha fazla izleyici = daha fazla gelir</div>
+  </div>
+
+  <p class="note" style="text-align:center">Tüm rakamlar tahmini olup bireysel performansa göre değişir.<br>© 2026 Catchii TR — Gizli · Yalnızca Dahili Kullanım</p>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+var allSections = ['yayinci','oda','yeniyayinci','ajans','yeniajans','onelink','svip','transfer','bd','aktifsiralama','yenisiralama','kurallar','ozet'];
+
+function show(id) {
+  allSections.forEach(function(s) {
+    var el = document.getElementById('sec-' + s);
+    if (el) el.style.display = 'none';
+  });
+  document.querySelectorAll('.nav-btn').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  var target = document.getElementById('sec-' + id);
+  if (target) target.style.display = 'block';
+  var btn = document.querySelector('[data-sec="' + id + '"]');
+  if (btn) btn.classList.add('active');
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  allSections.forEach(function(s) {
+    var el = document.getElementById('sec-' + s);
+    if (el) el.style.display = 'none';
+  });
+  var first = document.getElementById('sec-yayinci');
+  if (first) first.style.display = 'block';
+  var firstBtn = document.querySelector('[data-sec="yayinci"]');
+  if (firstBtn) firstBtn.classList.add('active');
+});
+</script>
+</body>
+</html>
